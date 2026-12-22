@@ -93,7 +93,7 @@ const TOPICS = {
         ],
         generateSteps: (inputArr) => {
             let arr = [...inputArr], n = arr.length, steps = [];
-            steps.push({ arr: [...arr], compare: [], swap: [], sorted:, line: 0, msg: "প্রথম সংখ্যাটি ইতিমধ্যে সাজানো ধরা হলো।" });
+            steps.push({ arr: [...arr], compare: [], swap: [], sorted: Array.of(0), line: 0, msg: "প্রথম সংখ্যাটি ইতিমধ্যে সাজানো ধরা হলো।" });
 
             for (let i = 1; i < n; i++) {
                 let key = arr[i], j = i - 1;
