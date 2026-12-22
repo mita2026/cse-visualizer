@@ -1,7 +1,7 @@
 let currentSteps = [];
 let stepIndex = 0;
 let playInterval = null;
-let stackData =;
+let stackData = Array.of(10, 25, 40);
 
 function loadTopic() {
     stopPlay();
@@ -21,7 +21,7 @@ function loadTopic() {
         document.getElementById("standardInputBar").style.display = "none";
         document.getElementById("playbackControls").style.display = "none";
         document.getElementById("stackInputBar").style.display = "flex";
-        stackData =;
+        stackData = Array.of(10, 25, 40);
         renderStack(-1, "Stack প্রস্তুত! Push বা Pop বাটনে ক্লিক করুন।");
     } else {
         document.getElementById("standardInputBar").style.display = "flex";
@@ -36,7 +36,7 @@ function resetVisualizer() {
     stopPlay();
     const key = document.getElementById("topicSelect").value;
     if (TOPICS[key].type === "stack") {
-        stackData =;
+        stackData = Array.of(10, 25, 40);
         renderStack(-1, "Stack রিসেট করা হয়েছে।");
         return;
     }
