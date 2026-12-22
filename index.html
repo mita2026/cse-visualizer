@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Visual Lab - C++ Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>CSE Visual Lab</h1>
+            <span>Interactive C++ Algorithm & Data Structure Visualizer</span>
+        </div>
+        <select id="topicSelect" onchange="loadTopic()">
+            <optgroup label="Sorting Algorithms (C++)">
+                <option value="bubbleSort">1. Bubble Sort</option>
+                <option value="selectionSort">2. Selection Sort</option>
+                <option value="insertionSort">3. Insertion Sort</option>
+            </optgroup>
+            <optgroup label="Searching Algorithms (C++)">
+                <option value="linearSearch">4. Linear Search</option>
+                <option value="binarySearch">5. Binary Search</option>
+            </optgroup>
+            <optgroup label="Data Structures (C++)">
+                <option value="stackOps">6. Stack (Push & Pop)</option>
+            </optgroup>
+        </select>
+    </header>
+
+    <main class="container">
+        <section class="visual-panel">
+            <div class="input-bar" id="standardInputBar">
+                <input type="text" id="arrayInput" value="45, 20, 75, 15, 60, 30" placeholder="সংখ্যা দিন (যেমন: 45, 20, 75)">
+                <input type="number" id="targetInput" value="60" placeholder="Target" style="display:none; max-width: 90px;">
+                <button onclick="resetVisualizer()">Set / Reset</button>
+            </div>
+
+            <div class="input-bar" id="stackInputBar" style="display:none;">
+                <input type="number" id="stackValInput" value="99" placeholder="Push করার সংখ্যা">
+                <button onclick="stackPush()">Push()</button>
+                <button class="danger-btn" onclick="stackPop()">Pop()</button>
+                <button class="secondary-btn" onclick="resetVisualizer()">Reset Stack</button>
+            </div>
+
+            <div class="legend">
+                <span><i class="dot default"></i> Normal</span>
+                <span><i class="dot compare"></i> Checking / Comparing</span>
+                <span><i class="dot swap"></i> Swapping / Active</span>
+                <span><i class="dot sorted"></i> Sorted / Found</span>
+            </div>
+
+            <div id="visualCanvas" class="visual-canvas"></div>
+
+            <div id="explanationBox" class="explanation-box">
+                শুরু করতে "Next" বা "Auto Play" বাটনে ক্লিক করুন।
+            </div>
+
+            <div class="controls" id="playbackControls">
+                <button onclick="prevStep()">⏮ Prev</button>
+                <button id="playBtn" onclick="togglePlay()">▶ Auto Play</button>
+                <button onclick="nextStep()">Next ⏭</button>
+                <label>Speed: <input type="range" id="speedSlider" min="200" max="1500" value="850"></label>
+            </div>
+        </section>
+
+        <section class="code-panel">
+            <div class="panel-header">
+                <h3 id="topicTitle">Bubble Sort (C++)</h3>
+                <span id="complexityBadge" class="badge">Time: O(n²) | Space: O(1)</span>
+            </div>
+            <pre id="codeDisplay" class="code-box"></pre>
+            <div id="topicNotes" class="notes-box"></div>
+        </section>
+    </main>
+
+    <script src="topics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background: #0b1120; color: #f8fafc; padding: 20px; }
+
+header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;
+    background: #1e293b; padding: 16px 24px; border-radius: 12px; margin-bottom: 20px;
+    border: 1px solid #334155;
+}
+.logo h1 { font-size: 1.5rem; color: #38bdf8; }
+.logo span { font-size: 0.85rem; color: #94a3b8; }
+
+select {
+    padding: 10px 14px; border-radius: 8px; background: #0f172a; color: #f8fafc;
+    border: 1px solid #38bdf8; font-size: 1rem; cursor: pointer;
+}
+
+.container { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+@media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+
+.visual-panel, .code-panel {
+    background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155;
+}
+
+.input-bar { display: flex; gap: 10px; margin-bottom: 15px; }
+input[type="text"], input[type="number"] {
+    flex: 1; padding: 9px 12px; border-radius: 6px; border: 1px solid #475569;
+    background: #0f172a; color: white; font-size: 0.95rem;
+}
+
+button {
+    padding: 9px 16px; border-radius: 6px; border: none; background: #0284c7;
+    color: white; font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+button:hover { background: #0369a1; }
+.danger-btn { background: #e11d48; }
+.danger-btn:hover { background: #be123c; }
+.secondary-btn { background: #475569; }
+.secondary-btn:hover { background: #334155; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 15px; font-size: 0.8rem; color: #cbd5e1; margin-bottom: 12px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.dot.default { background: #38bdf8; }
+.dot.compare { background: #facc15; }
+.dot.swap { background: #f43f5e; }
+.dot.sorted { background: #22c55e; }
+
+.visual-canvas {
+    height: 270px; display: flex; align-items: flex-end; justify-content: center;
+    gap: 12px; padding: 20px; background: #0f172a; border-radius: 10px; margin-bottom: 15px;
+    border: 1px solid #334155;
+}
+
+.bar {
+    width: 48px; background: #38bdf8; border-radius: 6px 6px 0 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding-bottom: 8px; font-weight: bold; color: #0f172a; transition: all 0.3s ease;
+    position: relative;
+}
+.bar small { position: absolute; bottom: -20px; color: #94a3b8; font-size: 0.75rem; }
+.bar.compare { background: #facc15; transform: translateY(-6px); }
+.bar.swap { background: #f43f5e; color: white; transform: scale(1.06); }
+.bar.sorted { background: #22c55e; color: white; }
+
+.stack-bucket {
+    width: 160px; height: 220px; border: 3px solid #64748b; border-top: none;
+    border-radius: 0 0 10px 10px; display: flex; flex-direction: column-reverse;
+    align-items: center; padding: 8px; gap: 6px; background: #1e293b;
+}
+.stack-item {
+    width: 100%; padding: 8px; background: #38bdf8; color: #0f172a;
+    font-weight: bold; text-align: center; border-radius: 5px; transition: 0.3s;
+}
+.stack-item.top { background: #22c55e; color: white; }
+
+.explanation-box {
+    background: #0f172a; padding: 14px; border-radius: 8px; margin-bottom: 15px;
+    border-left: 4px solid #38bdf8; font-size: 0.95rem; line-height: 1.5;
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls label { margin-left: auto; font-size: 0.9rem; color: #cbd5e1; }
+
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+.panel-header h3 { color: #f8fafc; font-size: 1.1rem; }
+.badge { background: #0f172a; color: #38bdf8; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; border: 1px solid #334155; }
+
+.code-box {
+    background: #0f172a; padding: 15px; border-radius: 8px; overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 0.9rem; line-height: 1.65;
+    border: 1px solid #334155;
+}
+.code-line { display: block; padding: 1px 8px; border-radius: 4px; color: #e2e8f0; }
+.code-line.active { background: rgba(56, 189, 248, 0.25); border-left: 3px solid #38bdf8; color: #ffffff; font-weight: bold; }
+
+.notes-box {
+    margin-top: 15px; padding: 12px; background: #0f172a; border-radius: 8px;
+    font-size: 0.9rem; color: #cbd5e1; line-height: 1.6; border: 1px solid #334155;
+}
